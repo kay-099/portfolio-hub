@@ -7,15 +7,53 @@
   <style>
     body { font-family: system-ui, sans-serif; max-width: 680px; margin: 4rem auto; padding: 0 1rem; line-height: 1.6; color: #111; }
     .card { border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem; margin-top: 1.5rem; }
-    .badge { background: #e6f4ea; color: #137333; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .badge { padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500; }
+    .waking { background: #fef7e0; color: #b06000; }
+    .online { background: #e6f4ea; color: #137333; }
+    .offline { background: #fce8e6; color: #c5221f; }
+    .hint { font-size: 0.85rem; color: #555; margin-top: 0.5rem; }
   </style>
 </head>
 <body>
   <h1>Project Showcase</h1>
   <p>A collection of hobby projects hosted on a $0 cloud stack.</p>
+
   <div class="card">
-    <h2>Starter App <span class="badge">Coming Soon</span></h2>
+    <div class="header-row">
+      <h2 style="margin: 0;">Starter App</h2>
+      <span id="api-badge" class="badge waking">Waking up API...</span>
+    </div>
     <p>Full-stack demo powered by Cloudflare Workers, Render, and Supabase.</p>
+    <p id="status-hint" class="hint">Free-tier backend spins down when idle—allow ~30–50s on first visit.</p>
   </div>
+
+  <script>
+    // Replace with your actual Render service URL (no trailing slash)
+    const API_BASE_URL = "https://onrender.com";
+
+    async function checkBackendStatus() {
+      const badge = document.getElementById("api-badge");
+      const hint = document.getElementById("status-hint");
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/db-health`);
+        if (!response.ok) throw new Error("Non-200 response");
+
+        const data = await response.json();
+        if (data.database === "connected") {
+          badge.textContent = "API & DB Online";
+          badge.className = "badge online";
+          hint.textContent = "Backend awake and connected to Supabase PostgreSQL.";
+        }
+      } catch (err) {
+        badge.textContent = "Offline / Error";
+        badge.className = "badge offline";
+        hint.textContent = "Could not reach backend. Check CORS settings or Render logs.";
+      }
+    }
+
+    checkBackendStatus();
+  </script>
 </body>
 </html>
