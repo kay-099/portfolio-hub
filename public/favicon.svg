@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    
+    <radialGradient id="bg-grad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#141414" />
+      <stop offset="55%" stop-color="#0e0e0e" />
+      <stop offset="100%" stop-color="#080808" />
+    </radialGradient>
+
+    
+    <linearGradient id="oct-grad" x1="16%" y1="16%" x2="84%" y2="84%">
+      <stop offset="0%" stop-color="#F5E4E1" />
+      <stop offset="12%" stop-color="#D7BBB5" />
+      <stop offset="25%" stop-color="#B38D87" />
+      <stop offset="40%" stop-color="#8C635D" />
+      <stop offset="55%" stop-color="#643F3A" />
+      <stop offset="70%" stop-color="#462724" />
+      <stop offset="85%" stop-color="#2D1513" />
+      <stop offset="100%" stop-color="#1A0B0A" />
+    </linearGradient>
+
+    
+    <linearGradient id="sheen" x1="15%" y1="15%" x2="50%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3" />
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
+    </linearGradient>
+
+    
+    <linearGradient id="bottom-glow" x1="30%" y1="70%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#6B3C37" stop-opacity="0.0" />
+      <stop offset="50%" stop-color="#A86C63" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#451C18" stop-opacity="0.1" />
+    </linearGradient>
+
+    
+    <linearGradient id="inner-edge" x1="25%" y1="25%" x2="75%" y2="75%">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#8B5B55" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="512" height="512" fill="url(#bg-grad)" />
+
+  
+  <g id="octagon-ring">
+    
+    <path d="M 175.5,61.8 L 336.5,61.8 L 450.3,175.5 L 450.3,336.5 L 336.5,450.3 L 175.5,450.3 L 61.8,336.5 L 61.8,175.5 Z M 206.3,380.6 L 305.7,380.6 L 380.6,305.7 L 380.6,206.3 L 305.7,131.4 L 206.3,131.4 L 131.4,206.3 L 131.4,305.7 Z" fill="url(#oct-grad)" fill-rule="evenodd" />
+
+    
+    <path d="M 175.5,61.8 L 336.5,61.8 L 450.3,175.5 L 450.3,336.5 L 336.5,450.3 L 175.5,450.3 L 61.8,336.5 L 61.8,175.5 Z M 206.3,380.6 L 305.7,380.6 L 380.6,305.7 L 380.6,206.3 L 305.7,131.4 L 206.3,131.4 L 131.4,206.3 L 131.4,305.7 Z" fill="url(#sheen)" fill-rule="evenodd" />
+
+    
+    <path d="M 175.5,61.8 L 336.5,61.8 L 450.3,175.5 L 450.3,336.5 L 336.5,450.3 L 175.5,450.3 L 61.8,336.5 L 61.8,175.5 Z M 206.3,380.6 L 305.7,380.6 L 380.6,305.7 L 380.6,206.3 L 305.7,131.4 L 206.3,131.4 L 131.4,206.3 L 131.4,305.7 Z" fill="url(#bottom-glow)" fill-rule="evenodd" />
+
+    
+    <path d="M 175.5,61.8 L 336.5,61.8 L 450.3,175.5 L 450.3,336.5 L 336.5,450.3 L 175.5,450.3 L 61.8,336.5 L 61.8,175.5 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1.2" />
+    
+    
+    <path d="M 206.3,380.6 L 305.7,380.6 L 380.6,305.7 L 380.6,206.3 L 305.7,131.4 L 206.3,131.4 L 131.4,206.3 L 131.4,305.7 Z" fill="none" stroke="url(#inner-edge)" stroke-width="1.2" />
+  </g>
+</svg>
